@@ -33,7 +33,8 @@ ls -l /var/www/html/
 curl -s --max-time 60 "wttr.in/Perm?format=j1" -o /tmp/weather.json
 jq -r '.["current_condition"][0] | .temp_C, .humidity' /tmp/weather.json
 ```
-*[Вставьте сюда скриншот вывода команды `jq` (где выводится -8 и 89)]*
+<img width="925" height="65" alt="image" src="https://github.com/user-attachments/assets/af79eefe-99f8-461f-a74e-fc4fd02f1e22" />
+
 
 ### 4. Скрипт ~/weather.sh
 Создание bash-скрипта, который принимает название города, получает данные и генерирует HTML-файл:
@@ -42,7 +43,8 @@ nano ~/weather.sh
 chmod +x ~/weather.sh
 sudo ~/weather.sh Perm
 ```
-*[Вставьте сюда скриншот успешного выполнения скрипта, где написано `Weather updated for Perm: -6°C, 91%`]*
+<img width="652" height="256" alt="image" src="https://github.com/user-attachments/assets/51b0861c-db0f-4a03-8371-92d975e780a3" />
+
 
 ### 5. Настройка и проверка cron
 Добавление задачи в планировщик `cron` для запуска скрипта каждую минуту от имени `root` (чтобы избежать ошибок доступа `Permission denied` при записи в директорию Nginx). В качестве пути указан `/home/admin1/weather.sh`.
@@ -59,14 +61,16 @@ sudo crontab -e
 ```bash
 service cron status
 ```
-*[Вставьте сюда скриншот статуса cron (где Active: active (running))]*
+<img width="974" height="484" alt="image" src="https://github.com/user-attachments/assets/553f1590-75e6-46dc-99d7-518a75b84bed" />
+
 
 ### 6. Доказательство работы cron
 Через 1–2 минуты после настройки cron проверяем обновление файла через веб-сервер:
 ```bash
 curl 127.0.0.1/weather.html
 ```
-*[Вставьте сюда скриншот вывода curl, где видно HTML-код с актуальным временем `Updated: 2026-12-08 20:30:02`]*
+<img width="613" height="194" alt="image" src="https://github.com/user-attachments/assets/afa69177-a0ac-4f91-93aa-530cd1ebbe7c" />
+
 
 **Вывод**
 Освоены: написание bash-скриптов (аргументы, here-doc), парсинг JSON через `jq`, настройка веб-сервера Nginx и прав доступа к файлам, а также настройка планировщика задач `cron`. Все требования задания выполнены.
