@@ -39,7 +39,8 @@ nano ~/weather.sh
 chmod +x ~/weather.sh
 sudo ~/weather.sh Perm
 ```
-<img width="652" height="256" alt="image" src="https://github.com/user-attachments/assets/51b0861c-db0f-4a03-8371-92d975e780a3" />
+<img width="515" height="202" alt="image" src="https://github.com/user-attachments/assets/91728c80-2d8e-48f6-851f-22b732249ab9" />
+
 
 
 ### 5. Настройка и проверка cron
