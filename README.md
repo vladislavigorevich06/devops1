@@ -64,9 +64,10 @@ service cron status
 ### 6. Доказательство работы cron
 Через 1–2 минуты после настройки cron проверяем обновление файла через веб-сервер:
 ```bash
-curl 127.0.0.1/weather.html
+curl 127.0.0.1:8083
 ```
-<img width="613" height="194" alt="image" src="https://github.com/user-attachments/assets/afa69177-a0ac-4f91-93aa-530cd1ebbe7c" />
+<img width="515" height="202" alt="image" src="https://github.com/user-attachments/assets/d2f04234-1c28-40cd-97df-e896d41d724e" />
+
 
 
 **Вывод**
